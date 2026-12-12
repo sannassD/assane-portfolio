@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { t, home, links, type Lang } from '../i18n';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import BackToTop from '../components/BackToTop.astro';
+import Animations from '../components/Animations.astro';
 
 interface Props {
   lang?: Lang;
@@ -69,23 +70,23 @@ const personJsonLd = {
   <body class="min-h-screen flex flex-col">
     <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-sun focus:text-ink focus:px-4 focus:py-2 focus:rounded-lg">{c.skip}</a>
 
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <header class="sticky top-3 z-40 px-3">
+      <div class="mx-auto max-w-5xl rounded-full bg-ink-deep/90 text-white backdrop-blur shadow-2xl shadow-ink/30 pl-6 pr-2 h-14 flex items-center justify-between gap-4">
         <a href={base} class="font-display text-lg font-extrabold tracking-tight">Assane DIA<span class="text-sun">.</span></a>
-        <nav aria-label={c.navLabel} class="hidden md:flex items-center gap-7">
-          {c.nav.map((n) => <a href={`${base}#${n.id}`} data-nav={n.id} class="text-sm font-medium text-muted hover:text-ink transition-colors aria-[current=true]:text-ink aria-[current=true]:underline decoration-sun decoration-2 underline-offset-8">{n.label}</a>)}
-          <a href={home[other]} hreflang={other} lang={other} aria-label={c.switchLabel} class="text-sm font-bold uppercase border border-line rounded-full h-9 px-3 inline-flex items-center hover:border-ink">{other}</a>
-          <ThemeToggle label={themeLabel} class="border-line hover:border-ink" />
-          <a href={`${base}#contact`} class="inline-flex items-center h-10 px-5 rounded-full bg-ink text-white text-sm font-semibold hover:bg-ink-deep transition-colors">{c.cta}</a>
+        <nav aria-label={c.navLabel} class="hidden md:flex items-center gap-2">
+          {c.nav.map((n) => <a href={`${base}#${n.id}`} data-nav={n.id} class="text-sm font-medium text-muted-dark hover:text-white transition-colors aria-[current=true]:text-white aria-[current=true]:bg-white/10 aria-[current=true]:rounded-full px-3 py-1.5">{n.label}</a>)}
+          <a href={home[other]} hreflang={other} lang={other} aria-label={c.switchLabel} class="text-sm font-bold uppercase border border-white/20 rounded-full h-9 px-3 inline-flex items-center hover:border-white">{other}</a>
+          <ThemeToggle label={themeLabel} class="border-white/20 hover:border-white" />
+          <a href={`${base}#contact`} class="inline-flex items-center h-10 px-5 rounded-full bg-sun text-ink text-sm font-semibold hover:bg-white transition-colors">{c.cta}</a>
         </nav>
         <div class="md:hidden flex items-center gap-2">
         <ThemeToggle label={themeLabel} class="border-line" />
         <details class="group relative">
-          <summary class="list-none cursor-pointer inline-flex items-center justify-center w-11 h-11 rounded-lg hover:bg-mist" aria-label={c.menu}>
+          <summary class="list-none cursor-pointer inline-flex items-center justify-center w-11 h-11 rounded-full hover:bg-white/10" aria-label={c.menu}>
             <svg class="group-open:hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
             <svg class="hidden group-open:block" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </summary>
-          <nav aria-label={c.navLabel} class="absolute right-0 top-14 w-64 rounded-2xl bg-white border border-line p-3 shadow-2xl flex flex-col">
+          <nav aria-label={c.navLabel} class="absolute right-0 top-14 w-64 rounded-2xl bg-white text-ink border border-line p-3 shadow-2xl flex flex-col">
             {c.nav.map((n) => <a href={`${base}#${n.id}`} class="px-4 py-3 rounded-lg hover:bg-mist">{n.label}</a>)}
             <a href={home[other]} hreflang={other} lang={other} class="px-4 py-3 rounded-lg hover:bg-mist">{c.switchLabel}</a>
             <a href={`${base}#contact`} class="mt-2 px-4 py-3 rounded-lg bg-ink text-white font-semibold text-center">{c.cta}</a>
@@ -96,25 +97,27 @@ const personJsonLd = {
     </header>
 
     <main id="contenu" class="flex-1"><slot /></main>
+    <Animations />
     <BackToTop label={lang === 'fr' ? 'Revenir en haut' : 'Back to top'} />
 
     <footer class="bg-ink-deep text-muted-dark">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 py-12 grid gap-8 md:grid-cols-[1.5fr_1fr_1fr]">
-        <div class="flex flex-col gap-2">
+        <div class="pied-col flex flex-col gap-2">
           <p class="font-display text-xl font-extrabold text-white">Assane DIA<span class="text-sun">.</span></p>
           <p class="text-sm">{c.hero.kicker}</p>
           <p class="text-sm">{c.hero.location}</p>
         </div>
-        <nav aria-label={c.navLabel} class="flex flex-col gap-2 text-sm">
-          {c.nav.map((n) => <a href={`${base}#${n.id}`} class="hover:text-white">{n.label}</a>)}
+        <nav aria-label={c.navLabel} class="pied-col flex flex-col items-start gap-2 text-sm">
+          {c.nav.map((n) => <a href={`${base}#${n.id}`} class="lien-glisse hover:text-white">{n.label}</a>)}
         </nav>
-        <div class="flex flex-col gap-2 text-sm">
-          <a href={`mailto:${links.email}`} class="hover:text-white">{links.email}</a>
-          <a href={links.linkedin} target="_blank" rel="noopener" class="hover:text-white">LinkedIn</a>
-          <a href={links.github} target="_blank" rel="noopener" class="hover:text-white">GitHub</a>
-          <a href={links.xellabs} class="hover:text-white">xel-labs.com</a>
+        <div class="pied-col flex flex-col items-start gap-2 text-sm">
+          <a href={`mailto:${links.email}`} class="lien-glisse hover:text-white">{links.email}</a>
+          <a href={links.linkedin} target="_blank" rel="noopener" class="lien-glisse hover:text-white">LinkedIn</a>
+          <a href={links.github} target="_blank" rel="noopener" class="lien-glisse hover:text-white">GitHub</a>
+          <a href={links.xellabs} class="lien-glisse hover:text-white">xel-labs.com</a>
         </div>
       </div>
+      <div class="mx-auto max-w-6xl px-2 sm:px-6"><canvas class="nom-points" data-texte="Assane DIA" aria-hidden="true"></canvas></div>
       <div class="border-t border-white/10">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 py-5 text-xs flex flex-wrap justify-between gap-2">
           <span>© {year} Assane DIA. {c.footer.rights}</span>

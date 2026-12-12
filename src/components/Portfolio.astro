@@ -23,6 +23,7 @@ const trust = [
   { logo: 'primo', name: 'PRIMO' },
   { logo: 'rpc', name: 'Rue Public du Cœur' },
 ];
+const DESSINS = ["<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"#0A2429\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"6\" y=\"14\" width=\"52\" height=\"36\" rx=\"5\" fill=\"#fff\" /><path d=\"M24 60h16M32 50v10\" /><rect x=\"14\" y=\"22\" width=\"20\" height=\"5\" rx=\"2\" fill=\"#F2B33D\" /><path d=\"M14 34h30M14 40h22\" /><rect x=\"48\" y=\"30\" width=\"24\" height=\"40\" rx=\"5\" fill=\"#fff\" /><path d=\"M56 64h8\" /><circle cx=\"60\" cy=\"44\" r=\"6\" fill=\"#F2B33D\" /></svg>", "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"#0A2429\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"12\" width=\"44\" height=\"18\" rx=\"4\" fill=\"#fff\" /><rect x=\"10\" y=\"34\" width=\"44\" height=\"18\" rx=\"4\" fill=\"#fff\" /><circle cx=\"20\" cy=\"21\" r=\"2.5\" fill=\"#F2B33D\" /><circle cx=\"20\" cy=\"43\" r=\"2.5\" fill=\"#F2B33D\" /><path d=\"M30 21h16M30 43h16M32 52v8\" /><circle cx=\"56\" cy=\"62\" r=\"14\" fill=\"#fff\" /><path d=\"M51 57l-5 5 5 5M61 57l5 5-5 5\" /></svg>", "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"#0A2429\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"8\" y=\"16\" width=\"52\" height=\"50\" rx=\"5\" fill=\"#fff\" /><rect x=\"17\" y=\"44\" width=\"8\" height=\"14\" rx=\"1.5\" fill=\"#F2B33D\" /><rect x=\"30\" y=\"34\" width=\"8\" height=\"24\" rx=\"1.5\" fill=\"#fff\" /><rect x=\"43\" y=\"26\" width=\"8\" height=\"32\" rx=\"1.5\" fill=\"#F2B33D\" /><path d=\"M64 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z\" fill=\"#F2B33D\" /></svg>"];
 ---
 <!-- HERO -->
 <section class="relative bg-white overflow-hidden">
@@ -38,7 +39,9 @@ const trust = [
       <div class="flex flex-col gap-4">
         <p class="text-sm sm:text-base font-semibold text-data-dark">{c.hero.hello}</p>
         <h1 class="font-display text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4.2rem] font-extrabold tracking-tight text-balance">
-          {c.hero.title[0]} <span class="text-data-dark">{c.hero.title[1]}</span>
+          {lang === 'fr'
+            ? <><span class="sr-only">{c.hero.title.join(' ')}</span><span aria-hidden="true">Des applications <span class="mot-tape" data-mots="web|mobiles|data|IA">web</span>, <span class="text-data-dark">pensées pour durer.</span></span></>
+            : <><span class="sr-only">{c.hero.title.join(' ')}</span><span aria-hidden="true">Apps for <span class="mot-tape" data-mots="web|mobile|data|AI">web</span>, <span class="text-data-dark">built to last.</span></span></>}
         </h1>
       </div>
       <p class="text-lg sm:text-xl text-muted max-w-xl text-pretty leading-relaxed">{c.hero.text}</p>
@@ -56,14 +59,17 @@ const trust = [
         {facts.map((n, i) => (
           <div class="flex flex-col gap-1">
             <dt class="order-2 text-xs sm:text-sm text-muted leading-snug">{c.hero.facts[i]}</dt>
-            <dd class="order-1 font-display text-3xl sm:text-4xl font-extrabold">{n}</dd>
+            <dd class="order-1 font-display text-3xl sm:text-4xl font-extrabold" data-compte={n}>{n}</dd>
           </div>
         ))}
       </dl>
     </div>
-    <div class="order-1 lg:order-2 relative mx-auto w-[calc(100%-1rem)] max-w-[22rem] lg:max-w-md lg:mr-4">
-      <div class="absolute inset-0 translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4 rounded-[2rem] bg-ink" aria-hidden="true"></div>
-      <img src="/images/assane.webp" alt={c.hero.photo} width="800" height="1000" class="relative w-full aspect-[4/5] object-cover object-top rounded-[2rem]" fetchpriority="high" />
+    <div class="badge-zone order-1 lg:order-2 relative mx-auto w-[calc(100%-1rem)] max-w-[20rem] lg:max-w-[22rem] lg:mr-8">
+     <div class="badge" data-badge>
+      <span class="cordon" aria-hidden="true"></span><span class="pince" aria-hidden="true"></span>
+      <div class="carton">
+      <span class="trou" aria-hidden="true"></span>
+      <img src="/images/assane.webp" alt={c.hero.photo} width="800" height="1000" draggable="false" class="relative w-full aspect-[4/5] object-cover object-top rounded-[1.2rem] mt-4" fetchpriority="high" />
       <div class="absolute left-4 bottom-4 right-4 sm:left-6 sm:right-auto rounded-2xl bg-white/95 backdrop-blur px-4 py-3 shadow-xl flex items-center gap-3">
         <img src="/images/xellabs.webp" alt="" width="40" height="40" class="w-10 h-10 rounded-xl" />
         <div class="text-sm leading-tight">
@@ -71,6 +77,8 @@ const trust = [
           <p class="text-muted">{c.experience.items[0].role}</p>
         </div>
       </div>
+      </div>
+     </div>
     </div>
   </div>
 </section>
@@ -97,12 +105,16 @@ const trust = [
       <p class="text-xs font-bold uppercase tracking-[0.22em] text-sun mb-3">{c.services.kicker}</p>
       <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-balance">{c.services.title}</h2>
     </div>
-    <ol class="grid gap-8 md:grid-cols-3">
+    <ol class="processus relative" data-processus>
+      <svg class="route" aria-hidden="true"><path class="route-fond" d="" /><path class="route-trait" d="" /><circle class="route-bout" r="7" /></svg>
       {c.services.items.map((s, i) => (
-        <li class="reveal flex flex-col gap-3 border-t-2 border-white/20 pt-5">
-          <span class="font-display text-3xl font-extrabold text-sun" aria-hidden="true">0{i + 1}</span>
-          <h3 class="font-display text-xl font-bold">{s.title}</h3>
-          <p class="text-muted-dark text-pretty">{s.text}</p>
+        <li class="etape-pro grid grid-cols-[88px_1fr] sm:grid-cols-[150px_1fr] gap-4 sm:gap-8 items-center py-10 sm:py-14">
+          <span class="dessin" aria-hidden="true" set:html={DESSINS[i]} />
+          <div class="texte-etape">
+            <span class="font-mono text-sm text-sun" aria-hidden="true">0{i + 1}</span>
+            <h3 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mt-1">{s.title}</h3>
+            <p class="text-muted-dark text-pretty mt-2 max-w-xl">{s.text}</p>
+          </div>
         </li>
       ))}
     </ol>
@@ -112,24 +124,31 @@ const trust = [
 <!-- PRODUITS -->
 <section id="produits" class="bg-mist">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-20">
-    <div class="reveal rounded-[2rem] bg-white border border-line p-7 sm:p-10 grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-center">
+    <div class="bloc-xellabs reveal relative overflow-hidden rounded-[2rem] bg-ink-deep text-white p-7 sm:p-10 grid gap-10 md:grid-cols-[1.1fr_1fr] md:items-center">
       <div class="flex flex-col gap-4">
-        <p class="text-xs font-bold uppercase tracking-[0.22em] text-data-dark">{c.products.kicker}</p>
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-data">{c.products.kicker}</p>
         <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-balance">{c.products.title}</h2>
-        <p class="text-lg text-muted text-pretty">{c.products.text}</p>
-        <a href={c.products.url} target="_blank" rel="noopener" class="self-start inline-flex items-center gap-2 h-12 px-6 rounded-full bg-ink text-white font-semibold hover:bg-ink-deep transition-colors">
+        <p class="slogan-xl font-display text-xl font-bold text-sun">{lang === 'fr' ? 'Du code à l’intelligence' : 'From code to intelligence'}</p>
+        <p class="text-lg text-white/70 text-pretty">{c.products.text}</p>
+        <a href={c.products.url} target="_blank" rel="noopener" class="fleche-glisse self-start inline-flex items-center gap-2 h-12 px-6 rounded-full bg-sun text-ink-deep font-semibold hover:bg-white transition-colors">
           {c.products.cta}
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d={arrow} /></svg>
         </a>
       </div>
-      <ul class="grid gap-3">
-        {c.products.items.map((x) => (
-          <li class="flex items-baseline gap-3 rounded-2xl bg-mist px-5 py-4">
-            <span class="font-display text-2xl font-extrabold" style={`color:${x.color}`}>{x.name}</span>
-            <span class="text-muted font-semibold">{x.what}</span>
-          </li>
-        ))}
-      </ul>
+      <div class="ecosysteme">
+        <svg class="liens" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {c.products.items.map((x, i) => <path d={`M 18 50 C 34 50, 32 ${17 + i * 33}, 46 ${17 + i * 33}`} style={`--teinte:${x.color};--d:${0.2 + i * 0.2}s`} class={`lien lien-${i}`} />)}
+        </svg>
+        <div class="coeur" aria-hidden="true"><img src="/images/xellabs.webp" alt="" /></div>
+        <ul class="produits-xl">
+          {c.products.items.map((x, i) => (
+            <li class="produit-xl" data-i={i} style={`--teinte:${x.color};top:${17 + i * 33}%;--d:${0.3 + i * 0.2}s`}>
+              <img src={`/images/${['denc', 'jang', 'wer'][i]}.png`} alt="" width="40" height="40" />
+              <span><b class="font-display text-lg">{x.name}</b><br /><span class="text-sm text-white/60 sm:whitespace-nowrap">{x.what}</span></span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -142,17 +161,17 @@ const trust = [
       <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-balance">{c.projects.title}</h2>
     </div>
 
-    <article class="reveal rounded-[2rem] bg-mist overflow-hidden grid lg:grid-cols-[1.3fr_1fr] mb-8">
+    <article class="eventail reveal rounded-[2rem] bg-mist overflow-hidden grid lg:grid-cols-[1.3fr_1fr] mb-8">
       <div class="relative p-6 sm:p-10 pb-0 sm:pb-0 lg:pb-10 flex items-end">
-        <img src="/images/plateforme.webp" alt={c.projects.featured.shot} width="1200" height="750" loading="lazy" class="w-[88%] rounded-t-xl lg:rounded-xl shadow-2xl ring-1 ring-black/5" />
-        <img src="/images/plateforme-mobile.webp" alt="" width="450" height="916" loading="lazy" class="absolute right-6 sm:right-10 bottom-6 sm:bottom-10 w-[24%] rounded-[1.1rem] border-[5px] border-ink shadow-2xl hidden sm:block" />
+        <img src="/images/plateforme.webp" alt={c.projects.featured.shot} width="1200" height="750" loading="lazy" class="ecran-avant relative w-[88%] rounded-t-xl lg:rounded-xl shadow-2xl ring-1 ring-black/5" />
+        <img src="/images/plateforme-mobile.webp" alt="" width="450" height="916" loading="lazy" class="ecran-tel absolute right-6 sm:right-10 bottom-6 sm:bottom-10 w-[24%] rounded-[1.1rem] border-[5px] border-ink shadow-2xl hidden sm:block" />
       </div>
       <div class="p-7 sm:p-10 flex flex-col gap-4 justify-center">
         <p class="text-xs font-bold uppercase tracking-[0.15em] text-data-dark">{c.projects.featured.tag}</p>
         <h3 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">{c.projects.featured.title}</h3>
         <p class="text-muted text-pretty">{c.projects.featured.text}</p>
         <ul class="pt-2 flex flex-wrap gap-2" aria-label={c.projects.stackLabel}>
-          {c.projects.featured.stack.map((s) => <li class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white">{s}</li>)}
+          {c.projects.featured.stack.map((s) => <li class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-white"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>{s}</li>)}
         </ul>
       </div>
     </article>
@@ -180,7 +199,7 @@ const trust = [
             <h3 class="font-display text-xl font-bold">{p.title}</h3>
             <p class="text-muted text-pretty">{p.text}</p>
             <ul class="flex flex-wrap gap-2 pt-1" aria-label={c.projects.stackLabel}>
-              {p.stack.map((s) => <li class="text-xs font-semibold px-3 py-1 rounded-full bg-ink/5">{s}</li>)}
+              {p.stack.map((s) => <li class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-ink/5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>{s}</li>)}
             </ul>
             {'link' in p && p.link && (
               <a href={p.link} target="_blank" rel="noopener" class="mt-auto pt-3 inline-flex items-center gap-2 font-semibold hover:text-data-dark">
@@ -209,20 +228,19 @@ const trust = [
       <p class="text-xs font-bold uppercase tracking-[0.22em] text-data-dark mb-3">{c.skillsTitle.kicker}</p>
       <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-balance">{c.skillsTitle.title}</h2>
     </div>
-    <div class="grid gap-5 md:grid-cols-2">
-      {skills.map((g) => (
-        <div class="reveal rounded-3xl bg-white p-6 sm:p-7 flex flex-col gap-5">
+    <div class="flex flex-col divide-y divide-line border-y border-line">
+      {skills.map((g, k) => (
+        <div class="grid gap-3 md:grid-cols-[13rem_1fr] md:items-center py-5">
           <h3 class="text-sm font-bold uppercase tracking-[0.15em] text-muted">{g.group[lang]}</h3>
-          <ul class="flex flex-wrap gap-2.5">
-            {g.items.map(([key, label, url]) => (
-              <li>
-                <a href={url} target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 h-11 px-4 rounded-full border border-line text-sm font-medium hover:border-ink hover:-translate-y-0.5 transition">
-                  {key && lookup[key] && <BrandIcon name={key} size={18} color="brand" />}
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div class="defile">
+            <ul class:list={['py-1', k % 2 ? 'sens-inverse' : '']}>
+              {[0, 1, 2, 3].map((copie) => g.items.map(([key, label]) => (
+                <li class="flex items-center gap-2.5 shrink-0 text-base sm:text-lg font-semibold" aria-hidden={copie > 0 ? 'true' : undefined}>
+                  {key && lookup[key] && <BrandIcon name={key} size={24} color="brand" />}{label}
+                </li>
+              )))}
+            </ul>
+          </div>
         </div>
       ))}
     </div>
@@ -230,20 +248,21 @@ const trust = [
 </section>
 
 <!-- EXPERIENCE -->
-<section id="experience" class="bg-white">
+<section id="experience" class="bg-ink text-white">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 py-20 sm:py-28 grid gap-12 lg:grid-cols-[1fr_2fr]">
     <div class="reveal lg:sticky lg:top-28 self-start">
-      <p class="text-xs font-bold uppercase tracking-[0.22em] text-data-dark mb-3">{c.experience.kicker}</p>
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-sun mb-3">{c.experience.kicker}</p>
       <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-balance">{c.experience.title}</h2>
     </div>
-    <ol class="relative border-l-2 border-line ml-7">
+    <ol class="relative ml-7" data-parcours>
+      <span class="ligne-calme" aria-hidden="true"></span>
       {c.experience.items.map((e) => (
-        <li class="reveal relative pl-12 pb-12 last:pb-0">
-          <img src={`/images/${e.logo}.webp`} alt="" width="56" height="56" loading="lazy" class="absolute -left-[29px] top-0 w-14 h-14 rounded-2xl object-contain bg-[#fff] border border-line p-1" />
-          <p class="text-sm font-semibold text-data-dark">{e.date}</p>
+        <li class="poste relative pl-12 pb-12 last:pb-0">
+          <img src={`/images/${e.logo}.webp`} alt="" width="56" height="56" loading="lazy" class="etape-logo absolute -left-[29px] top-0 w-14 h-14 rounded-2xl object-contain bg-[#fff] border border-line p-1" />
+          <p class="text-sm font-semibold text-sun">{e.date}</p>
           <h3 class="font-display text-xl sm:text-2xl font-bold mt-1">{e.role}</h3>
-          <p class="font-medium mt-1">{'link' in e && e.link ? <a href={e.link} class="underline decoration-sun decoration-2 underline-offset-4 hover:text-data-dark">{e.company}</a> : e.company}</p>
-          <p class="text-muted text-pretty mt-3 max-w-2xl">{e.text}</p>
+          <p class="font-medium mt-1">{'link' in e && e.link ? <a href={e.link} class="underline decoration-sun decoration-2 underline-offset-4 hover:text-sun">{e.company}</a> : e.company}</p>
+          <p class="text-muted-dark text-pretty mt-3 max-w-2xl">{e.text}</p>
         </li>
       ))}
     </ol>
@@ -257,12 +276,13 @@ const trust = [
       <p class="text-xs font-bold uppercase tracking-[0.22em] text-data-dark mb-3">{c.education.kicker}</p>
       <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-balance">{c.education.title}</h2>
     </div>
-    <ol class="grid gap-6 md:grid-cols-3">
+    <div class="frise hidden md:block" aria-hidden="true"><span class="frise-trait"></span>{c.education.items.map(() => <span class="frise-point"></span>)}</div>
+    <ol class="diplomes grid gap-6 md:grid-cols-3">
       {c.education.items.map((e) => (
-        <li class="reveal rounded-3xl bg-white p-7 flex flex-col gap-3">
+        <li class="diplome rounded-3xl bg-white p-7 flex flex-col gap-3">
           <div class="flex items-center justify-between gap-3">
             <img src={`/images/${e.logo}.webp`} alt="" width="56" height="56" loading="lazy" class="w-14 h-14 rounded-2xl object-contain bg-[#fff] border border-line p-1" />
-            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-mist">{e.date}</span>
+            <span class:list={['text-xs font-semibold px-3 py-1 rounded-full bg-mist', /cours|present/i.test(e.date) && 'en-cours']}>{e.date}</span>
           </div>
           <h3 class="font-display text-lg font-bold leading-snug pt-2">{e.degree}</h3>
           <p class="font-medium">{e.school}</p>
@@ -276,9 +296,11 @@ const trust = [
 <!-- CONTACT -->
 <section id="contact" class="bg-white">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 py-20 sm:py-24">
-    <div class="rounded-[2rem] bg-ink text-white p-8 sm:p-14 grid gap-10 md:grid-cols-[1.4fr_1fr] items-center">
+    <div class="contact-carte rounded-[2rem] bg-ink text-white p-8 sm:p-14 grid gap-10 md:grid-cols-[1.4fr_1fr] items-center">
       <div class="flex flex-col gap-4">
-        <h2 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight text-balance">{c.contact.title}</h2>
+        <h2 data-pas-flou class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight text-balance">{lang === 'fr'
+          ? <>Un projet ?<br /><span class="sr-only">Concevons-le, développons-le, mettons-le en ligne.</span><span class="appel-tape" aria-hidden="true" data-appel="Concevons-le.|Développons-le.|Mettons-le en ligne.">Concevons-le.</span></>
+          : <>Got a project?<br /><span class="sr-only">Let's design it, build it and launch it.</span><span class="appel-tape" aria-hidden="true" data-appel="Let's design it.|Let's build it.|Let's launch it.">Let's design it.</span></>}</h2>
         <p class="text-lg text-muted-dark text-pretty">{c.contact.text}</p>
         <a href={links.xellabs + (lang === 'en' ? '/en/' : '')} class="self-start inline-flex items-center gap-2 font-medium underline decoration-sun underline-offset-4 hover:text-sun">
           {c.contact.studio}
@@ -286,8 +308,8 @@ const trust = [
         </a>
       </div>
       <div class="flex flex-col gap-3">
-        <a href={`mailto:${links.email}`} class="inline-flex items-center justify-center h-14 px-6 rounded-full bg-sun text-ink font-semibold hover:bg-white transition-colors">{links.email}</a>
-        <a href={links.whatsapp} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 h-14 px-6 rounded-full border-2 border-white/40 font-semibold hover:bg-white hover:text-ink transition-colors"><BrandIcon name="siWhatsapp" size={20} /> {c.contact.whatsapp}</a>
+        <a href={`mailto:${links.email}`} class="aimant inline-flex items-center justify-center h-14 px-6 rounded-full bg-sun text-ink font-semibold hover:bg-white transition-colors">{links.email}</a>
+        <a href={links.whatsapp} target="_blank" rel="noopener" class="aimant inline-flex items-center justify-center gap-2 h-14 px-6 rounded-full border-2 border-white/40 font-semibold hover:bg-white hover:text-ink transition-colors"><BrandIcon name="siWhatsapp" size={20} /> {c.contact.whatsapp}</a>
         <div class="flex justify-center gap-2 pt-1">
           <a href={links.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" class="inline-flex w-11 h-11 items-center justify-center rounded-full bg-white/10 hover:bg-white hover:text-ink"><BrandIcon name="siLinkedin" size={20} /></a>
           <a href={links.github} target="_blank" rel="noopener" aria-label="GitHub" class="inline-flex w-11 h-11 items-center justify-center rounded-full bg-white/10 hover:bg-white hover:text-ink"><BrandIcon name="siGithub" size={20} /></a>

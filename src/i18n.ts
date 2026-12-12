@@ -98,7 +98,7 @@ const fr = {
       { logo: 'xellabs', company: 'Xel Labs', role: 'Fondateur · Concepteur & Développeur', date: '2026 – aujourd’hui', text: 'Studio technologique basé entre Dakar et Thiès : sites, applications, data et IA pour les entreprises, au Sénégal et à distance.', link: 'https://xel-labs.com' },
       { logo: 'uidt', company: 'Université Iba Der Thiam', role: 'Développeur', date: '2023 – 2024', text: 'Développement d’une plateforme de gestion des cours et des notes, d’une application de comptabilité matière et de sites web dynamiques.' },
       { logo: 'uidt', company: 'Université Iba Der Thiam', role: 'Administrateur système', date: '2023 – 2024', text: 'Administration des serveurs Windows Server et gestion des sauvegardes avec Veeam Backup.' },
-      { logo: 'primo', company: 'Boissons et Cake (PRIMO, LANA, ACE)', role: 'Gérant', date: '2022 – aujourd’hui', text: 'Gestion d’une activité de distribution : logistique, livraisons, suivi des ventes et relation client.' },
+      { logo: 'primo', company: 'Boissons et Cake (PRIMO, LANA, ACE, LIDA)', role: 'Gérant', date: '2022 – aujourd’hui', text: 'Gestion d’une activité de distribution : logistique, livraisons, suivi des ventes et relation client.' },
       { logo: 'rpc', company: 'Rue Public du Cœur', role: 'Secrétaire général & responsable communication digitale', date: '2020 – aujourd’hui', text: 'Supervision de la communication digitale, coordination des activités numériques et gestion des réseaux sociaux.' },
     ],
   },
@@ -117,13 +117,13 @@ const fr = {
   projects: {
     kicker: 'Autres projets',
     title: 'Plateformes et applications',
-    featured: { tag: 'Plateforme web', title: 'Plateforme multiservices', text: 'Application unique réunissant immobilier, véhicules (location et vente) et boutique en ligne, avec authentification partagée, back-office complet et gestion des rôles.', stack: ['React', 'TypeScript', 'Tailwind', 'Spring Boot', 'PostgreSQL'], shot: 'Page d’accueil de la plateforme multiservices' },
+    featured: { tag: 'Plateforme web', title: 'Plateforme multiservices', text: 'Application unique réunissant immobilier, véhicules (location et vente) et boutique en ligne, avec authentification partagée, back-office complet et gestion des rôles.', stack: ['Un seul compte pour tout', 'Web et mobile', 'Back-office complet', 'Gestion des rôles'], shot: 'Page d’accueil de la plateforme multiservices' },
     items: [
-      { tag: 'Éducation · application desktop', title: 'BFEEM', text: 'Application de bureau de gestion du BFEM au Sénégal : candidats, notes, délibération, jurys et exports.', stack: ['Python', 'PyQt5', 'SQLite'], link: 'https://github.com/sannassD/PROJET' },
+      { tag: 'Éducation · application desktop', title: 'BFEEM', text: 'Application de bureau de gestion du BFEM au Sénégal : candidats, notes, délibération, jurys et exports.', stack: ['Fonctionne sans Internet', 'Délibération et jurys', 'Exports des résultats'] },
     ],
     code: 'Voir le code',
     next: 'Et si le prochain projet était le vôtre ?',
-    stackLabel: 'Technologies',
+    stackLabel: 'Points forts',
   },
   legal: 'Mentions légales',
   education: {
@@ -191,7 +191,7 @@ const en: typeof fr = {
       { logo: 'xellabs', company: 'Xel Labs', role: 'Founder · Designer & Developer', date: '2026 – present', text: 'Technology studio based in Dakar and Thiès. Designed and shipped three SaaS products (Denc, Jàng, Wér); websites, apps, data and AI for businesses in Senegal and remotely worldwide.', link: 'https://xel-labs.com/en/' },
       { logo: 'uidt', company: 'Iba Der Thiam University', role: 'Developer', date: '2023 – 2024', text: 'Built a course and grade management platform, an inventory accounting application and dynamic websites.' },
       { logo: 'uidt', company: 'Iba Der Thiam University', role: 'System administrator', date: '2023 – 2024', text: 'Administered Windows Server machines and managed backups with Veeam Backup.' },
-      { logo: 'primo', company: 'Boissons et Cake (PRIMO, LANA, ACE)', role: 'Manager', date: '2022 – present', text: 'Running a distribution business: logistics, deliveries, sales tracking and customer relations.' },
+      { logo: 'primo', company: 'Boissons et Cake (PRIMO, LANA, ACE, LIDA)', role: 'Manager', date: '2022 – present', text: 'Running a distribution business: logistics, deliveries, sales tracking and customer relations.' },
       { logo: 'rpc', company: 'Rue Public du Cœur (non-profit)', role: 'General secretary & digital communications lead', date: '2020 – present', text: 'Leading digital communications, coordinating online activities and managing social media.' },
     ],
   },
@@ -210,13 +210,13 @@ const en: typeof fr = {
   projects: {
     kicker: 'More projects',
     title: 'Platforms and applications',
-    featured: { tag: 'Web platform', title: 'Multi-service platform', text: 'A single app combining real estate, vehicles (rental and sales) and an online store, with shared authentication, a full back-office and role management.', stack: ['React', 'TypeScript', 'Tailwind', 'Spring Boot', 'PostgreSQL'], shot: 'Home page of the multi-service platform' },
+    featured: { tag: 'Web platform', title: 'Multi-service platform', text: 'A single app combining real estate, vehicles (rental and sales) and an online store, with shared authentication, a full back-office and role management.', stack: ['One account for everything', 'Web and mobile', 'Full back-office', 'Role management'], shot: 'Home page of the multi-service platform' },
     items: [
-      { tag: 'Education · desktop app', title: 'BFEEM', text: 'Desktop application to manage Senegal’s BFEM national exam: candidates, grades, deliberation, juries and exports.', stack: ['Python', 'PyQt5', 'SQLite'], link: 'https://github.com/sannassD/PROJET' },
+      { tag: 'Education · desktop app', title: 'BFEEM', text: 'Desktop application to manage Senegal’s BFEM national exam: candidates, grades, deliberation, juries and exports.', stack: ['Works offline', 'Deliberation and juries', 'Results exports'] },
     ],
     code: 'View code',
     next: 'Could your project be next?',
-    stackLabel: 'Technologies',
+    stackLabel: 'Highlights',
   },
   legal: 'Legal notice',
   education: {
